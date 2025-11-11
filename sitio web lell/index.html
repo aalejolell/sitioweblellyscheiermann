@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechZone - Tu Tienda de PC</title>
+
+  <!-- Estilos -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: #ccc;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 3rem 2rem;
+    }
+
+    .producto {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding-bottom: 1rem;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .producto h2 {
+      margin: 1rem 0 0.5rem;
+      font-size: 1.3rem;
+      color: #1f2937;
+    }
+
+    .producto p {
+      padding: 0 1rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .producto .precio {
+      display: block;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #10b981;
+    }
+
+    .producto button {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      margin: 0.3rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .producto button:hover {
+      background-color: #0e9e6e;
+    }
+
+    .edit-price {
+      display: none;
+      margin-top: 0.5rem;
+    }
+
+    .edit-price input {
+      padding: 0.4rem;
+      width: 80%;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      background-color: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: #10b981;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TechZone</h1>
+    <p>Tu tienda especializada en componentes de PC</p>
+  </header>
+
+  <main>
+    <section class="productos">
+
+      <!-- Producto 1 -->
+      <article class="producto" data-id="rtx4090">
+        <img src="tarjeta-grafica-rtx-4090.jpg" alt="Tarjeta Gráfica RTX 4090">
+        <h2>NVIDIA RTX 4090</h2>
+        <p>La GPU más potente del mercado para gaming en 4K.</p>
+        <span class="precio">$1,799.99</span>
+        <div class="edit-price">
+          <input type="text" placeholder="Nuevo precio">
+          <button class="guardar">Guardar</button>
+        </div>
+        <button class="editar">Editar precio</button>
+        <button>Comprar</button>
+      </article>
+
+      <!-- Producto 2 -->
+      <article class="producto" data-id="ram16gb">
+        <img src="memoria-ram-corsair-16gb.jpg" alt="Memoria RAM Corsair 16GB">
+        <h2>Corsair Vengeance 16GB (2x8GB)</h2>
+        <p>DDR4 a 3200MHz, ideal para multitarea y gaming.</p>
+        <span class="precio">$89.99</span>
+        <div class="edit-price">
+          <input type="text" placeholder="Nuevo precio">
+          <button class="guardar">Guardar</button>
+        </div>
+        <button class="editar">Editar precio</button>
+        <button>Comprar</button>
+      </article>
+
+      <!-- Producto 3 -->
+      <article class="producto" data-id="ssd1tb">
+        <img src="ssd-samsung-1tb.jpg" alt="SSD Samsung 1TB">
+        <h2>Samsung 980 PRO 1TB</h2>
+        <p>SSD NVMe ultra rápido para cargas instantáneas.</p>
+        <span class="precio">$129.99</span>
+        <div class="edit-price">
+          <input type="text" placeholder="Nuevo precio">
+          <button class="guardar">Guardar</button>
+        </div>
+        <button class="editar">Editar precio</button>
+        <button>Comprar</button>
+      </article>
+
+      <!-- Producto 4 -->
+      <article class="producto" data-id="gabinete">
+        <img src="gabinete-gamer.jpg" alt="Gabinete Gamer RGB">
+        <h2>Gabinete ATX con RGB</h2>
+        <p>Diseño moderno con ventilación optimizada.</p>
+        <span class="precio">$109.99</span>
+        <div class="edit-price">
+          <input type="text" placeholder="Nuevo precio">
+          <button class="guardar">Guardar</button>
+        </div>
+        <button class="editar">Editar precio</button>
+        <button>Comprar</button>
+      </article>
+
+      <!-- Producto 5 -->
+      <article class="producto" data-id="evga750w">
+        <img src="fuente-poder-evga.jpg" alt="Fuente de Poder EVGA">
+        <h2>EVGA 750W 80+ Gold</h2>
+        <p>Fuente de alimentación eficiente y silenciosa.</p>
+        <span class="precio">$99.99</span>
+        <div class="edit-price">
+          <input type="text" placeholder="Nuevo precio">
+          <button class="guardar">Guardar</button>
+        </div>
+        <button class="editar">Editar precio</button>
+        <button>Comprar</button>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 TechZone - Todos los derechos reservados</p>
+    <p>¿Tienes preguntas? <a href="mailto:soporte@techzone.com">Contáctanos</a></p>
+  </footer>
+
+  <!-- JavaScript para editar y guardar precios -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const productos = document.querySelectorAll(".producto");
+
+      productos.forEach((producto) => {
+        const id = producto.dataset.id;
+        const precioSpan = producto.querySelector(".precio");
+        const btnEditar = producto.querySelector(".editar");
+        const divEdicion = producto.querySelector(".edit-price");
+        const input = divEdicion.querySelector("input");
+        const btnGuardar = divEdicion.querySelector(".guardar");
+
+        // Cargar precio guardado desde localStorage si existe
+        const precioGuardado = localStorage.getItem(`precio-${id}`);
+        if (precioGuardado) {
+          precioSpan.textContent = precioGuardado;
+        }
+
+        // Mostrar u ocultar el formulario de edición
+        btnEditar.addEventListener("click", () => {
+          if (divEdicion.style.display === "block") {
+            divEdicion.style.display = "none";
+            btnEditar.textContent = "Editar precio";
+          } else {
+            divEdicion.style.display = "block";
+            btnEditar.textContent = "Cancelar edición";
+          }
+        });
+
+        // Guardar el nuevo precio
+        btnGuardar.addEventListener("click", () => {
+          const nuevoPrecio = input.value.trim();
+          if (nuevoPrecio !== "") {
+            precioSpan.textContent = nuevoPrecio;
+            localStorage.setItem(`precio-${id}`, nuevoPrecio);
+            input.value = "";
+            divEdicion.style.display = "none";
+            btnEditar.textContent = "Editar precio";
+          } else {
+            alert("Por favor, ingresa un precio válido.");
+          }
+        });
+      });
+    });
+  </script>
